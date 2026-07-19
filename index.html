@@ -1,14 +1,79 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jadwal Pelajaran</title>
-<link rel="stylesheet" href="style.css"></head>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jadwal Pelajaran SMAN 1 Muncar</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#081b3a,#162d63,#2a3b7d);color:#fff}
+.wrap{max-width:1100px;margin:auto;padding:25px}
+.badge{display:inline-block;padding:10px 18px;border:1px solid #59d6ff;border-radius:25px;color:#7cecff}
+h1{font-size:58px;margin:20px 0 5px}
+.grad{background:linear-gradient(90deg,#54d8ff,#8d86ff,#ff73ca);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+input{width:100%;padding:16px;border:none;border-radius:14px;background:#ffffff18;color:#fff;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:20px 0 35px}
+.card{background:#ffffff12;border-radius:18px;padding:20px;text-align:center;cursor:pointer;transition:.25s}
+.card:hover{transform:translateY(-5px);background:#ffffff22}
+#popup{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}
+.box{background:#13254f;padding:20px;border-radius:18px;width:min(92%,700px)}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #456;padding:8px;text-align:center}
+button{padding:10px 18px;border:none;border-radius:10px;background:#59d6ff;cursor:pointer}
+</style>
+</head>
 <body>
 <div class="wrap">
-<h1>JADWAL <span>PELAJARAN</span></h1>
+<div class="badge">🟢 SMAN 1 MUNCAR • 2026/2027</div>
+<h1>JADWAL <span class="grad">PELAJARAN</span></h1>
+<p>Pilih kelasmu dan klik untuk melihat contoh jadwal.</p>
 <input id="search" placeholder="Cari kelas...">
-<h2>Kelas X</h2><div class="grid" id="cards"></div>
-<h2>Kelas XI</h2><div class="grid" id="cards11"></div>
-<h2>Kelas XII</h2><div class="grid" id="cards12"></div>
+
+<div id="all"></div>
 </div>
-<script src="script.js"></script>
-</body></html>
+
+<div id="popup">
+<div class="box">
+<h2 id="judul"></h2>
+<table>
+<tr><th>Hari</th><th>Pelajaran</th></tr>
+<tr><td>Senin</td><td>Matematika • Inggris • Informatika</td></tr>
+<tr><td>Selasa</td><td>Biologi • Kimia • PJOK</td></tr>
+<tr><td>Rabu</td><td>PPKn • Sejarah • Agama</td></tr>
+<tr><td>Kamis</td><td>Ekonomi • Geografi • Seni Budaya</td></tr>
+<tr><td>Jumat</td><td>Bahasa Indonesia • BK • PJOK</td></tr>
+</table><br>
+<button onclick="popup.style.display='none'">Tutup</button>
+</div>
+</div>
+
+<script>
+const all=document.getElementById("all");
+const popup=document.getElementById("popup");
+const judul=document.getElementById("judul");
+
+function section(title,prefix){
+ let h=document.createElement("h2");h.textContent=title;all.appendChild(h);
+ let g=document.createElement("div");g.className="grid";
+ for(let i=1;i<=7;i++){
+   let c=document.createElement("div");
+   c.className="card";
+   c.innerHTML="<h3>"+prefix+" "+i+"</h3><small>Klik untuk melihat jadwal</small>";
+   c.onclick=()=>{judul.textContent="Jadwal "+prefix+" "+i;popup.style.display="flex";}
+   g.appendChild(c);
+ }
+ all.appendChild(g);
+}
+section("Kelas X","X");
+section("Kelas XI","XI");
+section("Kelas XII","XII");
+
+search.oninput=e=>{
+ let t=e.target.value.toUpperCase();
+ document.querySelectorAll(".card").forEach(c=>{
+   c.style.display=c.innerText.toUpperCase().includes(t)?"block":"none";
+ });
+}
+popup.onclick=e=>{if(e.target===popup)popup.style.display="none";}
+</script>
+</body>
+</html>
